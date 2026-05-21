@@ -1,0 +1,91 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Calibri;}}
+\fs24
+\b GitHub 项目本地部署步骤（Windows）\b0\par
+\par
+\b 一、基础准备\b0\par
+1. 安装 Git\par
+2. 安装项目运行环境（按项目选择）：Node.js / Python / Java / Go\par
+3. 安装包管理器（npm/pnpm/yarn 或 pip）\par
+4. 准备编辑器（Cursor / VS Code）\par
+5. 如项目使用容器，安装 Docker Desktop\par
+\par
+\b 二、检查安装是否成功\b0\par
+在 PowerShell 执行：\par
+- git --version\par
+- node -v\par
+- npm -v\par
+- python --version\par
+- docker --version\par
+\par
+\b 三、配置 Git 身份（首次必做）\b0\par
+- git config --global user.name "你的GitHub用户名"\par
+- git config --global user.email "你的GitHub邮箱"\par
+- git credential-manager configure\par
+\par
+\b 四、获取 GitHub 项目代码\b0\par
+1. 进入你存放代码的目录，例如：cd D:\\code\par
+2. 克隆仓库：\par
+   - HTTPS: git clone https://github.com/用户名/仓库名.git\par
+   - SSH:   git clone git@github.com:用户名/仓库名.git\par
+3. 进入项目目录：cd 仓库名\par
+\par
+\b 五、环境变量与配置\b0\par
+1. 阅读 README.md\par
+2. 复制环境变量模板（如果有）：Copy-Item .env.example .env\par
+3. 按文档填写 .env 中的数据库地址、端口、密钥等\par
+\par
+\b 六、安装依赖并启动\b0\par
+A. Node.js 项目\par
+- npm install\par
+- npm run dev（或 npm start）\par
+\par
+B. Python 项目\par
+- python -m venv .venv\par
+- .venv\\Scripts\\activate\par
+- pip install -r requirements.txt\par
+- python app.py（或项目给出的启动命令）\par
+\par
+C. Docker 项目\par
+- docker compose up -d\par
+- docker compose logs -f\par
+\par
+\b 七、数据库初始化（若项目需要）\b0\par
+- npm run migrate\par
+- npm run seed\par
+或\par
+- python manage.py migrate\par
+\par
+\b 八、验证部署是否成功\b0\par
+1. 打开浏览器访问项目地址（如 http://localhost:3000）\par
+2. 查看终端日志有无报错\par
+3. 如有健康检查接口，执行：curl http://localhost:3000/health\par
+\par
+\b 九、常见问题排查\b0\par
+1. GitHub 无法访问：先检查 443 连通性与本机安全软件拦截\par
+2. 权限错误（publickey）：检查 SSH key 是否加入 GitHub\par
+3. 依赖安装失败：确认 Node/Python 版本与项目要求一致\par
+4. 端口被占用：更换端口或释放占用进程\par
+5. 环境变量缺失：对照 .env.example 补齐\par
+\par
+\b 十、建议流程（最稳妥）\b0\par
+1. 先确认 GitHub 可访问\par
+2. 再 clone 项目\par
+3. 严格按 README 执行环境与启动步骤\par
+4. 出错时先看日志第一条报错再处理\par
+\par
+\b 十一、ex-skills 项目：本机登录成功（OpenDemon/ex-skills）\b0\par
+项目路径示例：C:\\Users\\你的用户名\\Desktop\\skille\\ex-skills\par
+\par
+1. 安装依赖：在项目根目录执行 npx --yes pnpm@10.4.1 install\par
+2. 配置 MySQL：在 .env 中设置 DATABASE_URL，并执行 npx pnpm exec drizzle-kit migrate（需先建库）\par
+3. 本机一键登录（推荐，无需 Manus 账号）：在 .env 中增加：\par
+   - VITE_DEV_BYPASS_AUTH=1\par
+   - VITE_APP_ID=local-dev\par
+   - 确保已有 JWT_SECRET\par
+4. 启动（Windows）：\par
+   - $env:NODE_ENV="development"\par
+   - npx --yes pnpm@10.4.1 exec tsx watch server/_core/index.ts\par
+5. 浏览器打开 http://localhost:3000/ ，点击「本地开发一键登录」即可进入。\par
+6. 正式 OAuth：删除 VITE_DEV_BYPASS_AUTH 或设为 0，再按 Manus 文档填写 VITE_OAUTH_PORTAL_URL、VITE_APP_ID、OAUTH_SERVER_URL，回调地址填 http://localhost:3000/api/oauth/callback（端口以终端为准）。\par
+}
